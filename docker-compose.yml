@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    image: econavigator
+    container_name: econavigator
+    ports:
+      - "${PORT:-8501}:8501"
+    environment:
+      STREAMLIT_SERVER_HEADLESS: "true"
+      STREAMLIT_SERVER_ENABLE_CORS: "false"
+      STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION: "false"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+      ECONAV_SETTINGS_PATH: /app/data/local-settings.json
+      OSRM_URL: ${OSRM_URL:-https://router.project-osrm.org/route/v1/driving}
+      OVERPASS_URL: ${OVERPASS_URL:-}
+      VALHALLA_URL: ${VALHALLA_URL-https://valhalla1.openstreetmap.de}
+      OSM_TILE_URL: ${OSM_TILE_URL:-https://tile.openstreetmap.org/{z}/{x}/{y}.png}
+    restart: unless-stopped
+    volumes:
+      - preferences:/app/data
+
+volumes:
+  preferences:
